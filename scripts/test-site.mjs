@@ -44,5 +44,35 @@ for (const slug of newGuides) {
   ok(`${slug}: Article 구조화 데이터 유효`, validJsonLd);
 }
 
+// --- P0 기술 수정: 개인정보처리방침, 커스텀 404, 캐시 헤더, 내부 링크 정리 ---
+const privacyKo = read('site/privacy.html');
+const privacyEn = read('site/en/privacy.html');
+const notFound = read('site/404.html');
+const vercelJson = JSON.parse(read('site/vercel.json'));
+
+ok('개인정보처리방침(ko): self-canonical', privacyKo.includes('<link rel="canonical" href="https://careermate.life/privacy">'));
+ok('개인정보처리방침(en): self-canonical', privacyEn.includes('<link rel="canonical" href="https://careermate.life/en/privacy">'));
+ok('개인정보처리방침: ko/en hreflang 상호 연결', privacyKo.includes('hreflang="en" href="https://careermate.life/en/privacy"') && privacyEn.includes('hreflang="ko" href="https://careermate.life/privacy"'));
+ok('개인정보처리방침: 사이트맵 포함', files.sitemap.includes('https://careermate.life/privacy') && files.sitemap.includes('https://careermate.life/en/privacy'));
+ok('개인정보처리방침: 홈·영문 홈 푸터에서 연결', files.home.includes('href="/privacy"') && files.homeEn.includes('href="/en/privacy"'));
+ok('개인정보처리방침: 문의처 명시', privacyKo.includes('mailto:osntak@gmail.com') && privacyEn.includes('mailto:osntak@gmail.com'));
+ok('개인정보처리방침: 광고 신호 기본 거부 상태 설명', privacyKo.includes('광고') && privacyKo.includes('거부'));
+ok('커스텀 404: noindex + 홈/가이드/설치 링크', notFound.includes('content="noindex,follow"') && notFound.includes('href="/guides"') && notFound.includes('href="/start"'));
+
+const allHtml = fs.readdirSync(new URL('../site', import.meta.url), { recursive: true })
+  .filter((f) => String(f).endsWith('.html'))
+  .map((f) => String(f));
+const htmlWithHtmlLinks = allHtml.filter((f) => /href="[^"]*\.html("|#)/.test(read(`site/${f}`)));
+ok('내부 링크가 .html을 거치지 않음(308 절약)', htmlWithHtmlLinks.length === 0);
+if (htmlWithHtmlLinks.length) console.log(`     → ${htmlWithHtmlLinks.join(', ')}`);
+
+const headerSources = (vercelJson.headers || []).map((h) => h.source);
+ok('정적 자산 캐시 헤더: 폰트', headerSources.includes('/fonts/(.*)'));
+ok('정적 자산 캐시 헤더: 스크린샷', headerSources.includes('/shots/(.*)'));
+ok('정적 자산 캐시 헤더: OG·아이콘 이미지', headerSources.some((s) => s.includes('og.png')));
+
+const fontBytes = fs.statSync(new URL('../site/fonts/PretendardVariable.woff2', import.meta.url)).size;
+ok(`브랜드 폰트가 서브셋 상태 (${Math.round(fontBytes / 1024)}KB, 700KB 이하)`, fontBytes <= 700 * 1024);
+
 console.log(`\nSITE_GROWTH_VERDICT ${failures === 0 ? 'PASS' : 'FAIL'} (${failures} failed)`);
 process.exitCode = failures === 0 ? 0 : 1;
