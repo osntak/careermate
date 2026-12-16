@@ -54,7 +54,7 @@ export async function render(ctx) {
     unverified: new Set(unverified.items.map((u) => `${u.entity_type}:${u.entity_id}`)),
   };
 
-  const wrap = el('div', { class: 'stack-4' });
+  const wrap = el('div', { class: 'stack-6' });
 
   wrap.append(CompletenessCard(onboarding));
   wrap.append(BasicInfoCard(p, reload));

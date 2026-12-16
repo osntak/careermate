@@ -38,7 +38,7 @@ export async function render(ctx) {
   const firstRun = !s.onboarding.completed
     && s.counts.jobs === 0 && s.counts.active_applications === 0 && s.counts.cover_letters === 0;
 
-  const wrap = el('div', { class: 'stack-4' });
+  const wrap = el('div', { class: 'stack-6' });
   wrap.append(Greeting(name, s, firstRun));
 
   if (firstRun) {
@@ -50,8 +50,8 @@ export async function render(ctx) {
   wrap.append(StatRow(s));
   wrap.append(Pipeline(s.status_breakdown));
   wrap.append(el('div', { class: 'grid grid--2' },
-    el('div', { class: 'stack-4' }, ActionLane(s), RecentJobs(s.recent_jobs)),
-    el('div', { class: 'stack-4' }, Activity(s.recent_activity)),
+    el('div', { class: 'stack-6' }, ActionLane(s), RecentJobs(s.recent_jobs)),
+    el('div', { class: 'stack-6' }, Activity(s.recent_activity)),
   ));
 
   mount(ctx.view, wrap);

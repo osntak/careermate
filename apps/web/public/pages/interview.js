@@ -18,7 +18,7 @@ export async function render(ctx) {
   const prepByJob = {};
   for (const p of preps) prepByJob[p.job_id] = p;
 
-  const wrap = el('div', { class: 'stack-4' });
+  const wrap = el('div', { class: 'stack-6' });
 
   if (!eligible.length) {
     wrap.append(EmptyState({
@@ -33,7 +33,7 @@ export async function render(ctx) {
   }
 
   const cards = new Map(eligible.map((e) => [e.job.id, JobCard(e, prepByJob[e.job.id])]));
-  const list = el('div', { class: 'stack-4' }, ...cards.values());
+  const list = el('div', { class: 'stack-6' }, ...cards.values());
   wrap.append(list);
 
   mount(ctx.view, wrap);
@@ -92,7 +92,7 @@ export async function render(ctx) {
   function openPrepModal(entry, prep) {
     const job = entry.job || {};
     const jobId = prep.job_id;
-    const sections = el('div', { class: 'stack-4' });
+    const sections = el('div', { class: 'stack-6' });
 
     // 예상 질문 & 꼬리 질문 — 기술 / 인성·컬처핏 탭
     const questions = prep.questions || [];

@@ -28,7 +28,7 @@ export function applicationsViewSwitch(activeHref) {
 
 async function renderList(ctx) {
   const { jobs } = await get('/api/jobs');
-  const wrap = el('div', { class: 'stack-4' }, applicationsViewSwitch('#/jobs'));
+  const wrap = el('div', { class: 'stack-6' }, applicationsViewSwitch('#/jobs'));
 
   if (!jobs.length) {
     ctx.setActions([]); // 단일 1차 액션은 빈 상태에만 둔다
@@ -244,7 +244,7 @@ async function renderDetail(ctx, jobId) {
     ({ job } = await get(`/api/jobs/${jobId}`));
   } catch (err) {
     ctx.setTitle(t('jobs.detail.notFoundTitle'));
-    const notFound = el('div', { class: 'stack-4' },
+    const notFound = el('div', { class: 'stack-6' },
       EmptyState({
         iconName: 'briefcase',
         title: t('jobs.detail.notFoundCardTitle'),
@@ -345,7 +345,7 @@ async function renderDetail(ctx, jobId) {
   // 자기소개서·면접을 맨 위 2열로(둘 다 짧음), 그 아래 공고 정보(원문은 접힘)와
   // 적합도를 전체폭으로 쌓는다. 한쪽 칼럼만 길어 빈 공간이 도드라지던 50/50
   // 그리드를 대체한다. 관련 기록은 있을 때만 맨 아래.
-  const wrap = el('div', { class: 'stack-4' },
+  const wrap = el('div', { class: 'stack-6' },
     head,
     el('div', { class: 'grid grid--2' },
       DocumentsCard(job, remount),

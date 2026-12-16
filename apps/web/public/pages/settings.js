@@ -14,7 +14,7 @@ export async function render(ctx) {
   ctx.setActions([]);
   const { info, backups, sync } = await get('/api/settings');
 
-  const wrap = el('div', { class: 'stack-4' },
+  const wrap = el('div', { class: 'stack-6' },
     DataLocation(info),
     DataCheck(),
     Theme(),
