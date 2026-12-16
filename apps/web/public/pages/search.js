@@ -137,7 +137,7 @@ export async function render(ctx) {
         el('label', { class: 'flex gap-2 center', for: 'search-today', title: t('search.today.hint'), style: { cursor: 'pointer', marginLeft: 'auto', fontSize: '13px', color: 'var(--text-secondary)' } }, t('search.today'), today))),
   });
 
-  mount(ctx.view, el('div', { class: 'stack-4' },
+  mount(ctx.view, el('div', { class: 'stack-6' },
     el('p', { class: 'muted', style: { marginTop: 0 } }, t('search.desc')),
     form,
     resultsCard));

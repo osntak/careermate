@@ -27,7 +27,7 @@ export async function render(ctx) {
 
   if (!applications.length) {
     // Same single primary action as the empty list view, so neither view sends the user to the other.
-    mount(ctx.view, el('div', { class: 'stack-4' }, applicationsViewSwitch('#/applications'), EmptyState({
+    mount(ctx.view, el('div', { class: 'stack-6' }, applicationsViewSwitch('#/applications'), EmptyState({
       iconName: 'layers',
       title: t('applications.empty.title'),
       body: t('applications.empty.body'),
@@ -43,7 +43,7 @@ export async function render(ctx) {
   const byStatus = {};
   for (const app of applications) (byStatus[app.status] || (byStatus[app.status] = [])).push(app);
 
-  const wrap = el('div', { class: 'stack-4' }, applicationsViewSwitch('#/applications'));
+  const wrap = el('div', { class: 'stack-6' }, applicationsViewSwitch('#/applications'));
   if (offers.length) wrap.append(OffersSection(offers));
   for (const code of boardOrder) {
     const apps = byStatus[code];

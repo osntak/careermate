@@ -39,7 +39,7 @@ export async function render(ctx) {
   const kind = TAB_KIND[tab];
   const kindName = kind ? t('kind.' + kind) : t('documents.tab.cover');
 
-  const root = el('div', { class: 'stack-4' });
+  const root = el('div', { class: 'stack-6' });
 
   const panel = el('div', {});
   let activeHasItems = true;
@@ -284,7 +284,7 @@ async function openCoverDetail(id, reload) {
 
 function CoverDetailBody(cl, job, { refresh }) {
   const versions = (cl.versions || []).slice().sort((a, b) => b.version_no - a.version_no);
-  const wrap = el('div', { class: 'stack-4' });
+  const wrap = el('div', { class: 'stack-6' });
 
   // header meta + export
   wrap.append(el('div', { class: 'flex between wrap gap-2' },

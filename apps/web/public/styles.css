@@ -60,6 +60,17 @@
   --topbar-h: 56px;
   --maxw: 1080px;
 
+  /* Spacing scale — 4px base, the same numbers Tailwind uses (1 = 4px) and the
+     steps Material Design lays out on (8dp grid). Primitives below read from
+     these, so a card, a form field and a button cannot drift apart again.
+     Between-group = 24, within-group = 8..16. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
   --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
     'Segoe UI', system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --mono: 'SFMono-Regular', 'JetBrains Mono', Consolas, 'D2Coding', monospace;
@@ -166,13 +177,13 @@ h1,h2,h3,h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .view { padding: 24px; max-width: var(--maxw); width: 100%; margin: 0 auto; }
 .view--wide { max-width: 1280px; }
 
-.page-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+.page-head { display: flex; align-items: flex-start; gap: var(--space-4); margin-bottom: var(--space-6); }
 .page-head__text h1 { font-size: 22px; }
 .page-head__text p { margin: 4px 0 0; color: var(--text-secondary); }
 .page-head__actions { margin-left: auto; display: flex; gap: 8px; flex: none; }
 
 /* ----------------------------------------------------------------- grid */
-.grid { display: grid; gap: 16px; }
+.grid { display: grid; gap: var(--space-6); }
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .grid--4 { grid-template-columns: repeat(4, 1fr); }
@@ -189,21 +200,21 @@ h1,h2,h3,h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 
 /* ----------------------------------------------------------------- card */
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
-.card__head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; min-width: 0; }
+.card__head { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .card__head h3 { font-size: 15px; }
 .card__head .sub { color: var(--text-tertiary); font-size: 13px; }
 .card__head .right { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; max-width: 100%; }
-.card__body { padding: 18px; }
+.card__body { padding: var(--space-4); }
 .card__body--tight { padding: 0; }
 /* a light bordered block for grouping inside a card/modal — never nest a full .card */
-.subcard { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.subcard { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3); }
 .card.is-clickable { cursor: pointer; transition: border-color .12s, box-shadow .12s, transform .12s; }
 .card.is-clickable:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
 
 /* stat tiles — slim, dense KPI row (home only). A contextual hint line, when
    present, sits at the bottom so tiles align evenly whether or not they carry one. */
 .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  padding: 12px 15px; min-height: 84px; display: flex; flex-direction: column; }
+  padding: var(--space-3) var(--space-4); min-height: 84px; display: flex; flex-direction: column; }
 .stat.is-clickable { cursor: pointer; transition: border-color .12s, box-shadow .12s; }
 .stat.is-clickable:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
 .stat__label { font-size: 13px; color: var(--text-secondary); display:flex; align-items:center; gap:7px; }
@@ -219,7 +230,7 @@ h1,h2,h3,h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 
 /* ----------------------------------------------------------------- buttons */
 .btn {
-  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px;
+  display: inline-flex; align-items: center; gap: var(--space-2); height: 34px; padding: 0 var(--space-3);
   border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface);
   color: var(--text); font-weight: 550; font-size: 14px; cursor: pointer; font-family: inherit;
   transition: background .12s, border-color .12s, opacity .12s; white-space: nowrap; user-select: none;
@@ -234,20 +245,20 @@ h1,h2,h3,h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
 .btn--ghost:hover { background: var(--surface-hover); }
 .btn--danger { color: var(--red); border-color: var(--red-border); background: var(--red-soft); }
 .btn--danger:hover { background: var(--red); color:#fff; border-color: var(--red); }
-.btn--sm { height: 28px; padding: 0 10px; font-size: 13px; }
+.btn--sm { height: 28px; padding: 0 var(--space-2); font-size: 13px; }
 .btn--block { width: 100%; justify-content: center; }
 .icon-btn { width: 30px; height: 30px; padding: 0; justify-content: center; }
 /* a ghost button marked as the selected option (segmented toggle), e.g. theme picker */
 .btn.is-selected { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
 
 /* ----------------------------------------------------------------- forms */
-.field { margin-bottom: 14px; }
-.field > label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-.field .hint { font-size: 12px; color: var(--text-tertiary); margin-top: 5px; }
+.field { margin-bottom: var(--space-4); }
+.field > label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: var(--space-2); }
+.field .hint { font-size: 12px; color: var(--text-tertiary); margin-top: var(--space-1); }
 .input, .textarea, .select {
   width: 100%; font-family: inherit; font-size: 14px; color: var(--text);
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  padding: 8px 11px; transition: border-color .12s, box-shadow .12s;
+  padding: var(--space-2) var(--space-3); transition: border-color .12s, box-shadow .12s;
 }
 .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 /* keyboard focus must be clearly visible (the soft ring alone fails WCAG 1.4.11/2.4.11) */
@@ -530,13 +541,13 @@ h1,h2,h3,h4 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
   box-shadow: var(--shadow-lg); display: flex; flex-direction: column; animation: pop .16s ease; }
 .modal--lg { width: min(880px, calc(100vw - 32px)); }
 .modal--alert { width: min(520px, calc(100vw - 32px)); }
-.modal__head { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; }
+.modal__head { padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--border); display: flex; align-items: center; }
 .modal__head h3 { font-size: 15px; }
-.modal__body { padding: 20px; overflow-y: auto; }
-.modal__error { margin: 0 20px 4px; padding: 10px 12px; border-radius: var(--radius); border: 1px solid var(--red-border);
+.modal__body { padding: var(--space-6); overflow-y: auto; }
+.modal__error { margin: 0 var(--space-6) var(--space-1); padding: var(--space-3); border-radius: var(--radius); border: 1px solid var(--red-border);
   background: var(--red-soft); color: var(--red); font-size: 13px; line-height: 1.5; }
 .modal__error[hidden] { display: none; }
-.modal__foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; }
+.modal__foot { padding: var(--space-3) var(--space-6); border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: var(--space-2); }
 @keyframes pop { from { transform: translate(-50%,-46%); opacity: 0; } to { transform: translate(-50%,-50%); opacity: 1; } }
 @keyframes sheetup { from { transform: translateY(18px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
@@ -628,7 +639,7 @@ body[data-modal-intent] .toasts { top: 20px; bottom: auto; }
 /* ----------------------------------------------------------------- tabs */
 /* Tabs scroll sideways when they don't fit (5 서류함 tabs on a phone). The baseline is an inset
    shadow, not a border + negative margin, so the active underline isn't clipped by the scroller. */
-.tabs { display: flex; gap: 2px; box-shadow: inset 0 -1px 0 var(--border); margin-bottom: 18px;
+.tabs { display: flex; gap: 2px; box-shadow: inset 0 -1px 0 var(--border); margin-bottom: var(--space-4);
   overflow-x: auto; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { flex: none; white-space: nowrap; padding: 9px 14px; font-size: 14px; font-weight: 550; color: var(--text-secondary); cursor: pointer; border-bottom: 2px solid transparent; }
@@ -640,9 +651,12 @@ body[data-modal-intent] .toasts { top: 20px; bottom: auto; }
 .text-sm { font-size: 13px; }
 .text-secondary { color: var(--text-secondary); }
 .stack { display: flex; flex-direction: column; }
-.stack-2 > * + * { margin-top: 8px; } .stack-3 > * + * { margin-top: 12px; } .stack-4 > * + * { margin-top: 16px; }
+.stack-2 > * + * { margin-top: var(--space-2); } .stack-3 > * + * { margin-top: var(--space-3); } .stack-4 > * + * { margin-top: var(--space-4); }
+/* between page blocks / cards — the outer gap must stay wider than the card
+   padding (16) or the cards read as one mass */
+.stack-6 > * + * { margin-top: var(--space-6); }
 .flex { display: flex; align-items: center; } .flex-col{ display:flex; flex-direction:column; }
-.gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; }
+.gap-2 { gap: var(--space-2); } .gap-3 { gap: var(--space-3); } .gap-4 { gap: var(--space-4); }
 .between { justify-content: space-between; } .center { align-items: center; } .wrap { flex-wrap: wrap; }
 .ml-auto { margin-left: auto; } .mt-2{margin-top:8px;} .mt-3{margin-top:12px;} .mt-4{margin-top:16px;} .mb-0{margin-bottom:0;} .mb-2{margin-bottom:8px;} .mb-3{margin-bottom:12px;} .mb-4{margin-bottom:16px;}
 .tnum { font-variant-numeric: tabular-nums; }
@@ -660,7 +674,7 @@ body[data-modal-intent] .toasts { top: 20px; bottom: auto; }
 .score-strong { color: var(--green); } .score-mid { color: var(--amber); } .score-weak { color: var(--red); }
 
 /* banner / callout */
-.callout { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); border: 1px solid var(--accent-border); background: var(--accent-soft); }
+.callout { display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius); border: 1px solid var(--accent-border); background: var(--accent-soft); }
 .callout svg { flex: none; width: 18px; height: 18px; color: var(--accent); margin-top: 1px; }
 .callout--privacy { border-color: var(--border); background: var(--bg-subtle); }
 .callout--privacy svg { color: var(--text-tertiary); }
@@ -706,10 +720,10 @@ body[data-modal-intent] .toasts { top: 20px; bottom: auto; }
   .card__head > :has(+ .right){ flex-grow: 1; }
   .card__head .right{ margin-left: 0; justify-content: flex-start; }
   /* nested boxes (card > preview) each add padding; trim it so text keeps its width */
-  .card__head{ padding: 12px 14px; }
-  .card__body{ padding: 14px; }
-  .doc-preview{ padding: 14px 16px; }
-  .home-action-card .card__body{ padding: 8px 14px; }
+  .card__head{ padding: var(--space-3) var(--space-4); }
+  .card__body{ padding: var(--space-4); }
+  .doc-preview{ padding: var(--space-4); }
+  .home-action-card .card__body{ padding: var(--space-2) var(--space-4); }
   .home-action-card .list-row{ gap: 10px; padding: 8px 10px; margin: 0 -10px; }
   .home-action-card .list-row__trail{ gap: 6px; }
   .page-head{ flex-wrap: wrap; }

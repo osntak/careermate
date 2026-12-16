@@ -203,7 +203,7 @@ code { font-family: var(--mono); }
 /* ----------------------------------------------------------------- buttons */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 38px; padding: 0 15px; border-radius: var(--radius-sm);
+  height: 38px; padding: 0 16px; border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
   font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
   transition: background .15s, border-color .15s;
@@ -220,7 +220,7 @@ code { font-family: var(--mono); }
    demo (the signature element) on the right. Left-aligned, not centered.
    Stacks to one column on narrow screens. */
 .hero {
-  max-width: var(--maxw); margin: 0 auto; padding: 76px 24px 8px;
+  max-width: var(--maxw); margin: 0 auto; padding: 72px 24px 8px;
   display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: start;
 }
 .hero__main { min-width: 0; }
@@ -232,13 +232,15 @@ code { font-family: var(--mono); }
 html[lang="en"] .hero__title { font-size: 2.4rem; }
 .hero__lede {
   font-size: 1.11rem; color: var(--text-secondary);
-  margin: 18px 0 0; max-width: 33rem; line-height: 1.62;
+  margin: 16px 0 0; max-width: 33rem; line-height: 1.62;
 }
 .hero__lede strong { color: var(--text); font-weight: 650; }
 
 /* hero call-to-action: two install paths */
-.hero__cta { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.hero__cta .btn { height: 42px; padding: 0 18px; font-size: 14.5px; }
+.hero__cta { margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+/* the primary path is the one tap a phone visitor makes: 48px keeps it inside
+   the 48dp / 44pt touch-target range every vendor recommends */
+.hero__cta .btn { height: 48px; padding: 0 20px; font-size: 14.5px; }
 
 .hero__note {
   margin: 20px 0 0; max-width: 36rem; font-size: 12.5px; line-height: 1.65;
