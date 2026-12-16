@@ -15,7 +15,17 @@
 /* Self-hosted brand font: the SAME face the dashboard ships (apps/web), so the
    landing prose and the embedded dashboard screenshots read as one product.
    Without this the page silently falls back to Segoe UI / 맑은 고딕 on machines
-   that don't have Pretendard installed. */
+   that don't have Pretendard installed.
+
+   The shipped file is a SUBSET of Pretendard Variable (wght 45-930): every
+   character used anywhere under site/ plus the 2,350 KS X 1001 syllables.
+   That took the first-paint font from 2.06MB to ~437KB (SEO-10 in the audit).
+   Characters outside the subset fall back (font-display: swap below), so when
+   you add copy with rare characters, regenerate instead of editing by hand:
+     pyftsubset PretendardVariable.woff2 --text-file=<chars> --flavor=woff2 --layout-features='*' --no-hinting --output-file=PretendardVariable.woff2
+   <chars> = every character in site/**/*.{html,js,css,txt,xml}, plus KS X 1001.
+   The local dashboard keeps its own full copy (apps/web/public/fonts), so
+   user-authored text there is never limited by this file. */
 @font-face {
   font-family: 'Pretendard Variable';
   font-weight: 45 920;

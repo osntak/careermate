@@ -6,7 +6,9 @@
 
 /* Self-hosted brand font (offline; served from /fonts by the local server).
    A real loaded face — not a system fallback — so the type is intentional and
-   identical on every machine. One variable file covers all weights. */
+   identical on every machine. One variable file covers all weights.
+   The file is the same subset as site/fonts: see site/style.css for the why
+   and the pyftsubset command that regenerates it. */
 @font-face {
   font-family: 'Pretendard Variable';
   font-weight: 45 920;
