@@ -107,7 +107,7 @@ export default {
   'documents.docForm.editTitle': '문서 수정',
   'documents.docForm.createTitle': '{{kind}} 추가',
   'documents.docForm.titlePlaceholderCareer': '예: 마스터 경력기술서',
-  'documents.docForm.titlePlaceholderDefault': '예: 2026 이력서',
+  'documents.docForm.titlePlaceholderDefault': '예: 이력서',
   'documents.docForm.contentPlaceholderCareer': '경력기술서 본문을 붙여넣으세요.',
   'documents.docForm.contentPlaceholderDefault': '이력서·포트폴리오 본문을 붙여넣으세요.',
   'documents.docForm.fieldKind': '종류',

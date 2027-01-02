@@ -107,7 +107,7 @@ export default {
   'documents.docForm.editTitle': 'Edit document',
   'documents.docForm.createTitle': 'Add {{kind}}',
   'documents.docForm.titlePlaceholderCareer': 'e.g. Master career description',
-  'documents.docForm.titlePlaceholderDefault': 'e.g. 2026 resume',
+  'documents.docForm.titlePlaceholderDefault': 'e.g. Resume',
   'documents.docForm.contentPlaceholderCareer': 'Paste the body of your career description.',
   'documents.docForm.contentPlaceholderDefault': 'Paste the body of your resume or portfolio.',
   'documents.docForm.fieldKind': 'Type',
